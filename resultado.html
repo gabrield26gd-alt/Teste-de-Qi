@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resultado — Mente Brilhante</title>
+<style>
+body{font-family:Inter,system-ui,Arial;background:#fbfbfe;margin:0;color:#0f172a}
+.wrap{max-width:820px;margin:40px auto;padding:20px}
+.card{background:#fff;padding:26px;border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,0.06)}
+.qi{font-size:54px;color:#5b21b6;font-weight:900}
+.msg{font-size:18px;color:#111827;margin-top:6px}
+.btn{background:#7c3aed;color:white;padding:12px 18px;border-radius:10px;border:none;cursor:pointer;font-weight:700;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="card" id="card">
+<h2>Parabéns!</h2>
+<div id="resultArea"></div>
+<button class="btn" id="shareWhats">Compartilhar com amigos e familiares</button>
+</div>
+</div>
+<script>
+const paymentDone=localStorage.getItem('mb_payment_done')==='true';
+const qi=parseInt(localStorage.getItem('mb_quiz_qi'))||0;
+if(!paymentDone){document.getElementById('resultArea').innerHTML='<p>Parece que o pagamento não foi confirmado. <a href="pagamento.html">Ir para pagamento</a></p>';}else{
+  const msgEl=document.createElement('div');
+  msgEl.className='msg';
+  msgEl.innerHTML=qi>70?`Uau! Seu QI estimado é <strong>${qi}</strong> — apenas 10% das pessoas atingem esse nível!`:`Seu resultado: <strong>${qi}</strong> — você está entre as mentes mais afiadas do teste!`;
+  document.getElementById('resultArea').appendChild(msgEl);
+  document.getElementById('shareWhats').addEventListener('click',()=>{
+    const text=`Acabei de fazer o teste de QI da Mente Brilhante e meu QI estimado foi ${qi}. Faça você também: `+window.location.origin+'/teste-q-i-32.html';
+    window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+  });
+}
+</script>
+</body>
+</html>

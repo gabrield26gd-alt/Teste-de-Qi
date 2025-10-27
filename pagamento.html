@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pagar — Mente Brilhante</title>
+<style>
+body{font-family:Inter,system-ui,Arial;background:#fbfbfe;margin:0;color:#0f172a}
+.wrap{max-width:780px;margin:40px auto;padding:20px}
+.card{background:#fff;padding:22px;border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,0.06)}
+.price{font-size:22px;color:#5b21b6;font-weight:800}
+.btn{background:#7c3aed;color:white;padding:12px 18px;border-radius:10px;border:none;cursor:pointer;font-weight:700;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="card">
+<h2>Pagar para ver seu resultado</h2>
+<p class="price">R$1,50 <span style="text-decoration:line-through;color:#6b7280;margin-left:8px">R$15,00</span></p>
+<button class="btn" id="confirmPay">Confirmar pagamento e liberar resultado</button>
+</div>
+</div>
+<script>
+document.getElementById('confirmPay').addEventListener('click',()=>{
+  localStorage.setItem('mb_payment_done','true');
+  window.location.href='resultado.html';
+});
+</script>
+</body>
+</html>
